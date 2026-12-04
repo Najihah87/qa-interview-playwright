@@ -1,0 +1,115 @@
+{
+  "info": {
+    "_postman_id": "b80cb683-bf93-49a4-9d57-42f46513f31a",
+    "name": "QA Interview - REST API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "36609672"
+  },
+  "item": [
+    {
+      "name": "watchlist_post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "// TC_API_001 - Add stock to watchlist",
+              "",
+              "// Test 1: Validate HTTP status code",
+              "pm.test(\"Status code is 201 Created\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Test 2: Validate JSON response",
+              "pm.test(\"Response body is valid JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "// Test 3: Validate success message",
+              "pm.test(\"Stock successfully added to watchlist\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.message).to.eql(\"Added to watchlist.\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"User2@gmail.com\",\r\n    \"symbol\": \"MSFT\",\r\n    \"name\": \"Microsoft Corporation\",\r\n    \"price\": 420.50,\r\n    \"change\": 1.2,\r\n    \"change_percent\": 0.29\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://qainterview.netlify.app/.netlify/functions/watchlist_post",
+          "protocol": "https",
+          "host": [
+            "qainterview",
+            "netlify",
+            "app"
+          ],
+          "path": [
+            ".netlify",
+            "functions",
+            "watchlist_post"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "watchlist_get",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://qainterview.netlify.app/.netlify/functions/watchlist_get?username=User2@gmail.com",
+          "protocol": "https",
+          "host": [
+            "qainterview",
+            "netlify",
+            "app"
+          ],
+          "path": [
+            ".netlify",
+            "functions",
+            "watchlist_get"
+          ],
+          "query": [
+            {
+              "key": "username",
+              "value": "User2@gmail.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
